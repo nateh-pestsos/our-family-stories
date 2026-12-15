@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A Story for Every Day</title>
+<title>Family Roots</title>
 <meta name="claude:search" content="A phone app that opens to a family history story for today's date, with a photo and a short true story about an ancestor. Swipe left or right to read other days, or pick any date from a month grid. Warm paper pages with small coloured badges marking the two sides of the family, like a daily flip calendar.">
 <meta name="theme-color" content="#3a2f27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Our Stories">
+<meta name="apple-mobile-web-app-title" content="Family Roots">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,7 +29,7 @@ button:focus-visible{outline:3px solid var(--rule);outline-offset:2px}
 #deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 #deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;padding:14px max(12px,env(safe-area-inset-right)) 18px max(12px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
-.pg{max-width:560px;margin:0 auto;background:var(--pg);border-radius:6px;box-shadow:0 1px 2px #0002,0 8px 24px #0000001a;padding:20px 20px 16px;min-height:100%;display:flex;flex-direction:column}
+.pg{max-width:560px;margin:0 auto;background:var(--pg);border-radius:6px;box-shadow:0 1px 2px #0002,0 8px 24px #0000001a;padding:20px 20px 16px;}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid var(--rule);padding-bottom:6px;margin-bottom:14px;gap:8px}
 .date{display:flex;align-items:baseline;gap:10px}
 .mo{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--rule)}
@@ -41,7 +41,7 @@ figure img{max-width:100%;max-height:46vh;border:1px solid var(--line);padding:3
 figure img:not([src]){width:70%;aspect-ratio:4/3;background:var(--line);border:0}
 .poem{text-align:center;font-style:italic;line-height:1.55;padding:12px 8px;margin:0 0 14px;border-block:1px solid var(--line)}
 h2{font-size:23px;line-height:1.2;margin:0 0 8px}
-.body{margin:0;flex:1}
+.body{margin:0}
 .nm{white-space:nowrap}
 .bd{display:inline-block;font:700 9px/15px system-ui,sans-serif;color:#fff;border-radius:50%;width:15px;height:15px;text-align:center;margin-left:2px;vertical-align:4px}
 .bd.h{background:var(--h)}.bd.j{background:var(--j)}
@@ -74,7 +74,7 @@ h2{font-size:23px;line-height:1.2;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
 <div class="top">
-  <h1>A Story for Every Day</h1>
+  <h1>Family Roots</h1>
   <button id="today" hidden>Today</button>
   <button id="pick" aria-label="Choose a date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
   <button id="info" aria-label="About this app"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
@@ -106,6 +106,10 @@ h2{font-size:23px;line-height:1.2;margin:0 0 8px}
 
 <script>
 {
+// Phones in 'desktop site' mode lay the page out 980px wide; scale it back to phone size
+const fit=()=>{try{const r=document.documentElement.style,sw=Math.min(screen.width,screen.height);r.zoom='';r.width='';r.height='';
+  if(matchMedia('(pointer:coarse)').matches&&innerWidth>sw*1.4){const z=innerWidth/sw;r.zoom=z;r.width=innerWidth/z+'px';r.height=innerHeight/z+'px'}}catch(_){}};
+fit();addEventListener('resize',fit);
 const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ST={day:'On this day',month:'In this month',any:'A story for any day'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
